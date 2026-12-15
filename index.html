@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f5f5f7"><title>Telegram UI Demo</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+ <div class="status"><span>9:41</span><span>●●●  Wi-Fi  ▰</span></div>
+ <header class="header"><button id="backBtn" class="plain hidden">‹ Назад</button><div class="headtitle" id="headTitle">Чаты</div><button id="addBtn" class="plain">＋</button></header>
+ <section id="chats" class="page show"><div class="search">⌕ <input id="search" placeholder="Поиск"></div><div class="filter"><span class="selected">Все чаты</span><span>Личные</span><span>Каналы</span></div><div id="chatList"></div></section>
+ <section id="profile" class="page">
+  <div class="profileTop"><div class="avatar large" id="avatarBig">R</div><h2 id="profileName">Ryodan</h2><p id="profileTag">@ryodan_demo</p><div class="tag">ДЕМО-ПРОФИЛЬ</div></div>
+  <div class="group"><div class="row"><span>Имя</span><b id="pName">Ryodan</b></div><div class="row"><span>Юзернейм</span><b id="pTag">@ryodan_demo</b></div><div class="row"><span>О себе</span><b id="pBio">Мой тестовый профиль</b></div></div>
+  <div class="group">
+   <button class="menurow" data-open="gift">🎁 <span>Подарки</span><b id="giftCount">0</b></button>
+   <button class="menurow" data-open="username">✳️ <span>Коллекционные юзернеймы</span><b id="usernameCount">0</b></button>
+   <button class="menurow" data-open="number">📱 <span>Анонимные номера</span><b id="numberCount">0</b></button>
+   <button class="menurow" data-open="channel">📣 <span>Каналы</span><b id="channelCount">0</b></button>
+  </div><div class="group"><button class="menurow" id="editProfile">✏️ <span>Изменить профиль</span></button></div>
+ </section>
+ <section id="collection" class="page"><div class="collectionHead"><div><h2 id="collectionTitle">Подарки</h2><p id="collectionSubtitle">Коллекция демонстрационных моделей</p></div><button class="blueBtn" id="createItem">＋ Добавить</button></div>
+  <div id="giftCatalogWrap"><div class="catalogTitle">КАТАЛОГ МОДЕЛЕЙ <span>анимированные демо</span></div><div id="catalogGrid" class="catalogGrid"></div></div>
+  <div class="catalogTitle yourTitle">МОЯ КОЛЛЕКЦИЯ <span id="ownedCount">0</span></div><div id="itemsGrid" class="grid"></div>
+  <p class="hint">Демонстрационные изображения и анимации. Это не полный официальный каталог Telegram и не настоящие NFT.</p>
+ </section>
+ <section id="chat" class="page"><div class="chatHead"><div class="avatar" id="chatAvatar">A</div><div><b id="chatName">Alex</b><small>был(а) недавно</small></div></div><div id="messages" class="messages"></div><form id="messageForm" class="composer"><input id="messageInput" placeholder="Сообщение"><button>➤</button></form></section>
+ <nav class="tabs"><button class="tab active" data-page="chats"><span>☷</span>Чаты</button><button class="tab" data-page="profile"><span>⚙</span>Настройки</button></nav>
+</div>
+<dialog id="itemDialog"><form method="dialog" id="itemForm"><div class="dialogHead"><b id="dialogTitle">Создать подарок</b><button class="x">×</button></div>
+ <label>Модель из каталога<select name="modelId" id="modelSelect"></select></label>
+ <label>Название<input name="name" required maxlength="45" placeholder="Название"></label><label>Номер / ID<input name="number" placeholder="Например, 001"></label>
+ <label>Вариант фона<select name="background"><option value="blue">Синий</option><option value="purple">Фиолетовый</option><option value="pink">Розовый</option><option value="gold">Золотой</option><option value="green">Зелёный</option><option value="dark">Тёмный</option></select></label>
+ <label>Узор<select name="pattern"><option>Звёзды</option><option>Волны</option><option>Геометрия</option><option>Искры</option><option>Без узора</option></select></label>
+ <div class="preview" id="preview"><span class="giftEmoji">🎁</span></div><button class="saveBtn" value="default">Сохранить в коллекцию</button>
+ </form></dialog>
+<dialog id="detailDialog"><div class="detailBox"><div class="dialogHead"><b id="detailName">Подарок</b><button class="x" id="closeDetail">×</button></div><div id="detailArt" class="detailArt"></div><div id="detailMeta" class="detailMeta"></div><button class="saveBtn" id="addFromCatalog">Добавить в мою коллекцию</button></div></dialog>
+<dialog id="profileDialog"><form method="dialog" id="profileForm"><div class="dialogHead"><b>Изменить профиль</b><button class="x">×</button></div><label>Имя<input name="name" required maxlength="32"></label><label>Юзернейм<input name="tag" maxlength="32"></label><label>О себе<input name="bio" maxlength="90"></label><button class="saveBtn" value="default">Сохранить</button></form></dialog>
+<script src="app.js"></script>
+</body></html>
